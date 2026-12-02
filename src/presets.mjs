@@ -8,7 +8,7 @@ export const PRESETS = [
     text: 'QUIET ZONE',
     grade: 2,
     caption: 'Quiet Zone',
-    note: 'School library collaborative sign; ADA raised characters plus Grade 2 Braille.'
+    note: 'School library collaborative sign; ADA-dimensioned tactile characters plus core Grade 2 Braille.'
   },
   {
     id: 'lab-eyewash',
@@ -16,7 +16,7 @@ export const PRESETS = [
     text: 'EYEWASH STATION',
     grade: 2,
     caption: 'Eyewash',
-    note: 'Safety signage; ADA 703.3 calls for contracted Grade 2 Braille.'
+    note: 'Safety signage; ADA 703.3 calls for contracted Grade 2 Braille, verified here against the implemented core subset.'
   },
   {
     id: 'restroom',
@@ -40,7 +40,7 @@ export const PRESETS = [
     text: 'EXIT STAIRWELL B',
     grade: 2,
     caption: 'Exit Stairwell B',
-    note: 'Egress signage; ADA 703.3 calls for contracted Grade 2 Braille.'
+    note: 'Egress signage; ADA 703.3 calls for contracted Grade 2 Braille, verified here against the implemented core subset.'
   }
 ];
 

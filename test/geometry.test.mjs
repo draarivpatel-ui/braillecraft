@@ -238,3 +238,13 @@ test('SVG dot count equals raised dot count', () => {
   const n = (s.match(/class="dot"/g) || []).length;
   assert.equal(n, lay.dots.length);
 });
+
+test('blank plaque STL stays solid while layout keeps four drill guide positions', () => {
+  const lay = layoutPlaque([], { maxCols: 8 });
+  const m = buildMesh(lay);
+  assert.equal(lay.holes.length, 4);
+  assert.equal(m.vertexCount, 8);
+  assert.equal(m.triangleCount, 12);
+  assert.ok(Math.abs(meshVolume(m) - lay.plateW * lay.plateH * S.plateThicknessMm) < 1e-6,
+    'the documented STL must remain a solid plate until hole subtraction is implemented');
+});

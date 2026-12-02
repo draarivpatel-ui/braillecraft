@@ -124,3 +124,25 @@ test('blueprint inspector regression uses one large touch surface with keyboard 
   assert.ok(css.includes('.cellg.inspecting .cellbox'), 'selected cell highlight missing');
   assert.ok(html.includes('Hover or tap the blueprint'), 'inspector instructions must match the large touch surface');
 });
+
+test('public docs scope Grade 2 to the implemented core subset', () => {
+  const readme = read('README.md');
+  const narration = read('video/narration.txt');
+  assert.ok(readme.includes('implemented core Grade 2 subset'));
+  assert.ok(narration.includes('documented core Grade 2 subset'));
+  assert.ok(!/full Grade 2|ADA-compliant tactile plaque|A D A compliant braille signage/i.test(readme + narration));
+});
+
+test('public docs disclose drill guides instead of pre-cut STL holes', () => {
+  const combined = read('README.md') + '\n' + read('video/narration.txt') + '\n' + read('video/captions.ass');
+  assert.ok(combined.includes('drill guides'));
+  assert.ok(combined.includes('drill') && /solid plate|solid S T L/.test(combined));
+  assert.ok(!/with pre-cut holes|pre-cut mounting holes ready|ADA-compliant tactile plaque/i.test(combined));
+});
+
+test('package test script names the test files explicitly for portable discovery', () => {
+  const pkg = JSON.parse(read('package.json'));
+  assert.ok(pkg.scripts.test.includes('test/app.test.mjs'));
+  assert.ok(pkg.scripts.test.includes('test/ueb.test.mjs'));
+  assert.equal(pkg.scripts.test.includes('node --test test/ '), false, 'bare directory discovery is not portable enough for the documented minimum');
+});

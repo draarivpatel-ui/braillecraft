@@ -1,15 +1,15 @@
 # BrailleCraft
 
-**Offline UEB braille translator, ADA tactile plaque generator (STL + SVG), and 6-key Perkins chord trainer: zero dependencies, 100% client-side.**
+**Offline UEB braille translator, ADA-dimensioned tactile plaque generator (STL + SVG), and 6-key Perkins chord trainer: zero dependencies, 100% client-side.**
 
 Live demo: `https://aariv.xyz/braillecraft/`
 
-BrailleCraft is a tactile engineering studio that runs entirely in the browser with no build step, no CDNs, no fonts, and no network calls. Type text, get real Unified English Braille (Grade 1 or Grade 2 contracted), lay it out on an ADA-compliant tactile plaque, export a watertight 3D-printable STL and a millimetre-true SVG blueprint, and practice embossing chords on a simulated Perkins Brailler.
+BrailleCraft is a tactile engineering studio that runs entirely in the browser with no build step, no CDNs, no fonts, and no network calls. Type text, get real Unified English Braille (Grade 1 or the implemented core Grade 2 subset), lay it out with ADA/ANSI A117.1 and Marburg Medium dot dimensions on a tactile plaque, export a watertight 3D-printable STL and a millimetre-true SVG blueprint, and practice embossing chords on a simulated Perkins Brailler. The STL is a solid plate with raised dots. Mounting locations are drill guides in the SVG and preview, not pre-cut holes, so drill them after printing. Matching dot dimensions do not certify complete transcription or installed-sign compliance; have a braille reader verify every sign before mounting.
 
 ## Features
 
 ### UEB engine (`src/ueb.mjs`)
-- Grade 1 uncontracted and Grade 2 contracted encoding
+- Grade 1 uncontracted encoding plus the documented core Grade 2 subset implemented in `src/ueb.mjs`
 - Alphabetic wordsigns (`but`, `can`, `do`, `every`, `from`, `go`, `have`, `just`, `knowledge`, `like`, `more`, `not`, `people`, `quite`, `rather`, `so`, `that`, `us`, `very`, `will`, `it`, `you`, `as`)
 - Strong wordsigns and groupsigns (`and`, `for`, `of`, `the`, `with`, `ch`, `gh`, `sh`, `th`, `wh`, `ed`, `er`, `ou`, `ow`, `st`, `ar`, `ing`)
 - Capital-letter / capital-word indicators, numeric indicator, grade-1 indicator after numbers
@@ -19,9 +19,9 @@ BrailleCraft is a tactile engineering studio that runs entirely in the browser w
 
 ### Tactile geometry (`src/tactile_geometry.mjs`)
 - ADA / ANSI A117.1 and Marburg Medium metrology: dot base `1.5 mm`, dot height `0.6 mm`, intra-cell pitch `2.34 mm`, inter-cell pitch `6.2 mm`, line pitch `10.0 mm`
-- Word-wrap plaque layout with margins and corner mounting holes
+- Word-wrap plaque layout with margins and corner mounting-drill guide positions
 - Watertight binary STL export: shared vertex pool, every edge incident to exactly two triangles, unit outward normals, positive signed volume
-- Millimetre-true SVG blueprint with dimension callouts, dashed cell guides, crosshaired mounting holes, and a high-contrast caption layer
+- Millimetre-true SVG blueprint with dimension callouts, dashed cell guides, crosshaired mounting-drill guides, and a high-contrast caption layer
 - Presentation-attribute-only SVG so the same file renders inside strict-CSP pages and standalone
 
 ### Plaque Studio UI (`app.mjs`, `index.html`, `styles.css`)
@@ -55,10 +55,13 @@ BrailleCraft is a tactile engineering studio that runs entirely in the browser w
 
 ## Testing
 
+Requires Node.js 22 or later. The explicit test-file list avoids relying on bare-directory test discovery.
+
 ```bash
-npm test              # 632 node --test cases: UEB, geometry, STL, SVG, presets, kit, perkins, hygiene
-npm run browser:check # real Chrome audit at 1440x900, 768x1024 and 390x844 (85 checks, 0 console/page errors,
-                      # 0 external requests, 0 horizontal overflow) + screenshots
+npm test              # 637 node --test cases: UEB, geometry, STL, SVG, presets, kit, perkins, hygiene
+npm run browser:check # real Chrome audit at 1440x900, 768x1024 and 390x844,
+                      # 94 checks covering interaction, exports, print PDFs, screenshots,
+                      # console/page errors, external requests and horizontal overflow
 ```
 
 `scripts/serve.mjs` is a tiny local static server for the browser audit; `scripts/browser-check.mjs` drives installed Chrome via Playwright (loaded from the npx cache: no repo dependency).
@@ -75,7 +78,7 @@ src/perkins.mjs            Perkins session state machine, lessons, audio clicker
 src/presets.mjs            signage presets + URL hash state codec
 src/kit.mjs                community kit: batch STL, sheet SVG, handoff sheet, study cards
 src/selftest.mjs           in-page invariant checks
-test/                      632 node:test cases
+test/                      637 node:test cases
 scripts/serve.mjs          local static server
 scripts/browser-check.mjs  headless Chrome audit + screenshots
 screenshots/               desktop.png (1440x900), mobile.png (390x844)
@@ -83,7 +86,7 @@ screenshots/               desktop.png (1440x900), mobile.png (390x844)
 
 ## AI disclosure
 
-Built by Aariv Patel with AI coding assistance (Devin SWE-2 and Claude via T3 Code). The UEB rules, ADA dimensions, test vectors, and every behavior claim were verified against the real test suite and a real headless-Chrome audit; nothing is asserted without a check that exercises it.
+Built by Aariv Patel with AI coding assistance (Devin SWE-2 and Claude via T3 Code). The implemented core UEB subset, dimension checks, test vectors, and every behavior claim were verified against the real test suite and a real headless-Chrome audit; nothing is asserted without a check that exercises it. This verification is not a complete UEB transcription certification, ADA installation certification, or physical print validation.
 
 ## License
 

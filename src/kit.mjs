@@ -206,7 +206,7 @@ export function handoffLines(kit, built, bed) {
   const pack = packById(kit.pack);
   L.push('BrailleCraft | Print-shop handoff sheet');
   L.push(`${pack ? pack.title : 'Custom kit'} | ${built.totals.signs} signs, ${built.totals.plates} plates, Grade ${kit.grade} UEB`);
-  L.push(`Spec ${ADA.specName} | dot base ${ADA.dotBaseMm} mm | dot height ${ADA.dotHeightMm} mm | dot pitch ${ADA.intraCellPitchMm} mm | cell pitch ${ADA.interCellPitchMm} mm | line pitch ${ADA.linePitchMm} mm | plate ${ADA.plateThicknessMm} mm | holes ${ADA.mountHoleDiameterMm} mm`);
+  L.push(`Spec ${ADA.specName} | dot base ${ADA.dotBaseMm} mm | dot height ${ADA.dotHeightMm} mm | dot pitch ${ADA.intraCellPitchMm} mm | cell pitch ${ADA.interCellPitchMm} mm | line pitch ${ADA.linePitchMm} mm | plate ${ADA.plateThicknessMm} mm | drill guides ${ADA.mountHoleDiameterMm} mm (SVG only)`);
   L.push('');
   for (const s of built.signs) {
     L.push(`${s.n}. ${s.text}  x${s.qty}`);
@@ -223,6 +223,7 @@ export function handoffLines(kit, built, bed) {
   L.push('');
   L.push('Before mounting');
   L.push('[ ] Print at 100% scale and check one cell with calipers against the dot pitch above.');
+  L.push('[ ] Drill the marked mounting holes after printing; the STL is a solid plate with no pre-cut holes.');
   L.push('[ ] Dots are smooth rounded domes with no strings or sharp tips.');
   L.push('[ ] A braille reader has checked every sign by touch.');
   L.push('[ ] Braille sits below the raised print text (ADA 703.3.2).');

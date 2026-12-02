@@ -214,3 +214,11 @@ test('kit JSON mirrors the build and is stable', () => {
   assert.equal(j.spec.dotBaseMm, ADA.dotBaseMm);
   assert.equal(JSON.stringify(j), JSON.stringify(kitJSON(kit, built, bed)));
 });
+
+test('handoff truthfully scopes drill guides and solid STL mounting holes', () => {
+  const kit = kitFromPack('center', 2);
+  const text = handoffLines(kit, buildKit(kit), packBed(buildKit(kit).signs)).join('\n');
+  assert.ok(text.includes('drill guides 4 mm (SVG only)'));
+  assert.ok(text.includes('Drill the marked mounting holes after printing'));
+  assert.ok(text.includes('STL is a solid plate with no pre-cut holes'));
+});

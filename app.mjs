@@ -370,7 +370,7 @@ function drawIso() {
   }
   ctx.globalAlpha = 1;
 
-  // mounting holes as dark inset rings
+  // mounting drill guides as dark inset rings
   for (const hole of lastLayout.holes) {
     const [hx, hy] = P(hole.x, hole.y, t);
     const hr = (spec.mountHoleDiameterMm / 2) * scale;
@@ -989,7 +989,7 @@ function renderHow() {
     ['Dot base diameter', `${ADA.dotBaseMm} mm`], ['Dot height', `${ADA.dotHeightMm} mm`],
     ['Dot to dot in a cell', `${ADA.intraCellPitchMm} mm`], ['Cell to cell', `${ADA.interCellPitchMm} mm`],
     ['Line to line', `${ADA.linePitchMm} mm`], ['Plate thickness', `${ADA.plateThicknessMm} mm`],
-    ['Mounting holes', `${ADA.mountHoleDiameterMm} mm, ${ADA.mountHoleInsetMm} mm in from each edge`],
+    ['Mounting drill guides', `${ADA.mountHoleDiameterMm} mm, ${ADA.mountHoleInsetMm} mm in from each edge; SVG guides only, drill after printing`],
     ['Standard', ADA.specName.replace(/ s(\d)/, ' §$1')]
   ]) {
     const dt = document.createElement('dt');

@@ -13,6 +13,8 @@ import { startServer } from './serve.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SHOTS = process.env.BROWSER_SCREENSHOTS_DIR || join(ROOT, 'screenshots');
+const ARTIFACTS = process.env.BROWSER_ARTIFACTS_DIR || '';
+if (ARTIFACTS) mkdirSync(ARTIFACTS, { recursive: true });
 
 // playwright is resolved from the npx cache or a local install; never vendored
 const require = createRequire(import.meta.url);
@@ -37,6 +39,11 @@ function check(name, ok, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  (${detail})` : ''}`);
 }
 
+async function keepDownload(download, prefix) {
+  if (ARTIFACTS) await download.saveAs(join(ARTIFACTS, `${prefix}-${download.suggestedFilename()}`));
+  else await download.delete().catch(() => {});
+}
+
 const { server, url } = await startServer();
 const base = new URL(url).origin;
 // Prefer the installed real Chrome (version-proof); fall back to the
@@ -47,6 +54,12 @@ const launchOptions = {
   args: ['--headless=new', '--mute-audio', '--disable-blink-features=AutomationControlled']
 };
 if (process.env.BROWSER_DOWNLOADS_DIR) launchOptions.downloadsPath = process.env.BROWSER_DOWNLOADS_DIR;
+const executablePath = process.env.BROWSER_CHROME_BIN || process.env.CHROME_PATH || process.env.CHROME_BIN;
+if (executablePath) {
+  delete launchOptions.channel;
+  launchOptions.executablePath = executablePath;
+  launchOptions.args.push('--no-sandbox', '--disable-dev-shm-usage');
+}
 let browser;
 try {
   browser = await chromium.launch(launchOptions);
@@ -71,6 +84,10 @@ async function auditViewport({ name, width, height, mobile = false }) {
   page.on('requestfailed', r => { failedRequests++; errs.push(`reqfail ${r.url()}`); });
 
   await page.goto(url, { waitUntil: 'networkidle' });
+  await page.evaluate(() => {
+    window.__printCount = 0;
+    window.print = () => { window.__printCount += 1; };
+  });
   check(`${name}: page loads`, true);
 
   check(`${name}: title`, (await page.title()).includes('BrailleCraft'));
@@ -129,13 +146,13 @@ async function auditViewport({ name, width, height, mobile = false }) {
     page.locator('#dlStl').click()
   ]);
   check(`${name}: STL downloads`, dl1.suggestedFilename().endsWith('.stl'), dl1.suggestedFilename());
-  await dl1.delete().catch(() => {});
+  await keepDownload(dl1, `${name}-studio`);
   const [dl2] = await Promise.all([
     page.waitForEvent('download', { timeout: 8000 }),
     page.locator('#dlSvg').click()
   ]);
   check(`${name}: SVG downloads`, dl2.suggestedFilename().endsWith('.svg'), dl2.suggestedFilename());
-  await dl2.delete().catch(() => {});
+  await keepDownload(dl2, `${name}-studio`);
 
   // share link sets a stateful hash
   await page.locator('#shareLink').click();
@@ -177,9 +194,28 @@ async function auditViewport({ name, width, height, mobile = false }) {
   await page.keyboard.type('Sam');
   const handoff = await page.locator('#handoffPre').textContent();
   check(`${name}: handoff names the braille reader`, handoff.includes('Checked by a braille reader: Sam'));
+  check(`${name}: handoff discloses post-print drilling`, handoff.includes('STL is a solid plate with no pre-cut holes') && handoff.includes('drill guides'));
+
+  async function printPdf(cls, button, filename) {
+    const before = await page.evaluate(() => window.__printCount || 0);
+    await page.locator(button).click();
+    await page.waitForFunction(c => document.body.classList.contains(c), cls);
+    await page.emulateMedia({ media: 'print' });
+    const opts = { format: 'Letter', printBackground: true };
+    if (ARTIFACTS) opts.path = join(ARTIFACTS, `${name}-${filename}`);
+    const pdf = await page.pdf(opts);
+    await page.emulateMedia({ media: 'screen' });
+    await page.evaluate(c => document.body.classList.remove(c), cls);
+    const after = await page.evaluate(() => window.__printCount || 0);
+    return { bytes: pdf?.length || 0, called: after > before };
+  }
+  const handoffPdf = await printPdf('print-handoff', '#kitPrint', 'handoff.pdf');
+  check(`${name}: print handoff produces a PDF`, handoffPdf.called && handoffPdf.bytes > 1000, `${handoffPdf.bytes} bytes`);
+  const cardsPdf = await printPdf('print-cards', '#printCards', 'study-cards.pdf');
+  check(`${name}: print cards produces a PDF`, cardsPdf.called && cardsPdf.bytes > 1000, `${cardsPdf.bytes} bytes`);
   const [kdl] = await Promise.all([page.waitForEvent('download'), page.locator('#kitStl').click()]);
   check(`${name}: batch STL downloads`, kdl.suggestedFilename() === 'braillecraft-kit-batch.stl', kdl.suggestedFilename());
-  await kdl.delete().catch(() => {});
+  await keepDownload(kdl, `${name}-kit`);
   const card = page.locator('.study-card').first();
   await card.getByRole('button', { name: 'Show' }).click();
   const answer = (await card.locator('.study-res').innerText()).split(' ')[0];

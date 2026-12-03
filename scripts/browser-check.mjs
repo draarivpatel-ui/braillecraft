@@ -107,7 +107,7 @@ async function auditViewport({ name, width, height, mobile = false }) {
   // preset chips
   const chips = page.locator('#presetChips .chip');
   const nChips = await chips.count();
-  check(`${name}: five preset chips`, nChips === 5, `${nChips}`);
+  check(`${name}: six preset chips`, nChips === 6, `${nChips}`);
   await chips.nth(1).click();
   const val = await page.locator('#srcText').inputValue();
   check(`${name}: preset loads text`, val === 'EYEWASH STATION', val);

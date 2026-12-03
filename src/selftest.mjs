@@ -182,9 +182,14 @@ export function runSelfTests() {
     return `${LESSONS.map(l => l.items.length).join('+')} items`;
   }));
 
-  t.push(check('PRESETS: five community signage templates', () => {
-    eq(PRESETS.length, 5);
-    return PRESETS.map(p => p.title).join(' | ');
+  t.push(check('PRESETS: six signage templates, the showcase saving the most cells', () => {
+    eq(PRESETS.length, 6);
+    const showcase = PRESETS.filter(p => p.showcase);
+    eq(showcase.length, 1);
+    const saved = enc(showcase[0].text).stats;
+    const best = Math.max(...PRESETS.map(p => enc(p.text).stats.cellsSaved));
+    eq(saved.cellsSaved, best);
+    return `showcase saves ${saved.cellsSaved} cells (${saved.savingPct}%)`;
   }));
   t.push(check('STATE: URL hash round trip survives encode/decode', () => {
     const st = { tab: 'studio', grade: 2, text: 'Room 204!', maxCols: 24, theme: 'dark' };

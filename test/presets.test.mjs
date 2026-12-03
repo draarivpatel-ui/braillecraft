@@ -3,8 +3,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PRESETS, presetById, encodeHash, decodeHash } from '../src/presets.mjs';
 import { encode } from '../src/ueb.mjs';
+import { layoutPlaque } from '../src/tactile_geometry.mjs';
 
-test('exactly five presets', () => assert.equal(PRESETS.length, 5));
+const showcase = PRESETS.find(p => p.showcase);
+
+test('exactly six presets', () => assert.equal(PRESETS.length, 6));
 
 for (const p of PRESETS) {
   test(`preset "${p.id}" is well-formed and encodes cleanly`, () => {
@@ -33,6 +36,65 @@ test('safety-sign presets default to Grade 2 per ADA 703.3', () => {
 });
 test('presetById returns null for unknown', () => {
   assert.equal(presetById('nope'), null);
+});
+
+// ---- Grade 2 showcase preset -------------------------------------------------------
+test('exactly one preset is flagged as the Grade 2 showcase', () => {
+  assert.equal(PRESETS.filter(p => p.showcase).length, 1);
+  assert.equal(showcase.id, 'grade2-showcase');
+  assert.equal(showcase.grade, 2);
+});
+
+test('showcase preset drops from 21 cells to 11, a 47.6 percent saving', () => {
+  const g1 = encode(showcase.text, { grade: 1 });
+  const g2 = encode(showcase.text, { grade: 2 });
+  assert.equal(g1.cells.length, 21);
+  assert.equal(g2.cells.length, 11);
+  assert.equal(g2.stats.uncontractedCells, 21);
+  assert.equal(g2.stats.cellsSaved, 10);
+  assert.equal(g2.stats.savingPct, 47.6);
+  assert.ok(g2.stats.savingPct >= 40, 'a showcase must save at least 40 percent');
+});
+
+test('showcase preset saves more cells than any other preset', () => {
+  const saved = encode(showcase.text, { grade: 2 }).stats.cellsSaved;
+  for (const p of PRESETS) {
+    if (p === showcase) continue;
+    const other = encode(p.text, { grade: p.grade }).stats.cellsSaved;
+    assert.ok(saved > other, `${p.id} saves ${other}, the showcase saves ${saved}`);
+  }
+});
+
+test('showcase preset uses a whole-word sign and two groupsigns', () => {
+  const r = encode(showcase.text, { grade: 2 });
+  const sourcesOf = rule => r.tokens.filter(t => t.rule === rule).map(t => t.src);
+  assert.deepEqual(sourcesOf('cap-alphabetic-wordsign'), ['Knowledge']);
+  assert.deepEqual(sourcesOf('groupsign'), ['ow', 'er']);
+  assert.equal(r.tokens.some(t => t.rule === 'unsupported'), false);
+});
+
+test('showcase preset fits on one plaque line at the default cell count', () => {
+  const layout = layoutPlaque(encode(showcase.text, { grade: 2 }).tokens, { maxCols: 24 });
+  assert.equal(layout.rows.length, 1);
+  assert.equal(layout.cols, 11);
+});
+
+test('showcase preset is reachable through a share link', () => {
+  const back = decodeHash(encodeHash({ preset: showcase.id, grade: 2 }));
+  assert.equal(back.preset, 'grade2-showcase');
+  assert.equal(presetById(back.preset).text, 'Knowledge Is Power');
+});
+
+test('showcase note matches the encoder for all-capital words', () => {
+  for (const grade of [1, 2]) {
+    const first = encode('KNOWLEDGE', { grade }).tokens[0];
+    assert.equal(first.rule, 'caps-word-indicator');
+    assert.equal(first.cells.length, 2);
+  }
+  const caps = encode('KNOWLEDGE', { grade: 2 });
+  assert.equal(caps.tokens.some(t => t.rule === 'alphabetic-wordsign' || t.rule === 'cap-alphabetic-wordsign'), false);
+  const titled = encode('Knowledge', { grade: 2 });
+  assert.equal(titled.tokens.at(-1).rule, 'cap-alphabetic-wordsign');
 });
 
 // ---- hash codec -------------------------------------------------------------------

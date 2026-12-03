@@ -12,7 +12,9 @@ const functionSource = name => {
   return app.slice(start, app.indexOf('\n}', start) + 2);
 };
 
-test('the first text input after a preset immediately updates the blueprint caption', () => {
+// Runs the studio input wiring from app.mjs against a tiny DOM stub, the same
+// code path the page uses, without a browser.
+function bootStudio() {
   const controls = new Map();
   const element = () => ({
     listeners: new Map(), attributes: {}, children: [],
@@ -38,6 +40,11 @@ test('the first text input after a preset immediately updates the blueprint capt
     renderBrailleCells: () => {}, syncHash: () => {}, renderKitOutputs: () => {} };
   const { chipEls } = Function(...Object.keys(bindings),
     'let lastResult, lastLayout, lastMesh;\n' + functions + '\n' + inputs + '\nreturn {chipEls};')(...Object.values(bindings));
+  return { chipEls, $, state };
+}
+
+test('the first text input after a preset immediately updates the blueprint caption', () => {
+  const { chipEls, $, state } = bootStudio();
   chipEls.get('restroom').emit('click');
   assert.ok($('svgStage').innerHTML.includes('>RESTROOM</text>'));
   $('srcText').value = 'NURSE';
@@ -48,4 +55,22 @@ test('the first text input after a preset immediately updates the blueprint capt
   assert.ok(!$('svgStage').innerHTML.includes('>RESTROOM</text>'));
   assert.equal($('presetNote').textContent, '');
   assert.equal(chipEls.get('restroom').attributes['aria-pressed'], 'false');
+});
+
+test('the showcase chip carries the saving measured by the encoder', () => {
+  const { chipEls, $, state } = bootStudio();
+  const showcase = PRESETS.find(p => p.showcase);
+  assert.equal(chipEls.get(showcase.id).textContent, 'Grade 2 Showcase (47.6% fewer cells than Grade 1)');
+  for (const p of PRESETS.filter(p => !p.showcase)) {
+    assert.equal(chipEls.get(p.id).textContent, p.title);
+  }
+  chipEls.get(showcase.id).emit('click');
+  assert.equal(state.preset, 'grade2-showcase');
+  assert.equal(state.grade, 2);
+  assert.equal($('srcText').value, 'Knowledge Is Power');
+  assert.equal($('mCells').textContent, 11);
+  assert.equal($('mSaved').textContent, '10 (47.6%)');
+  assert.ok($('svgStage').innerHTML.includes('>KNOWLEDGE IS POWER</text>'));
+  assert.equal(chipEls.get(showcase.id).attributes['aria-pressed'], 'true');
+  assert.equal($('presetNote').textContent, showcase.note);
 });

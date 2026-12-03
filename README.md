@@ -1,8 +1,10 @@
 # BrailleCraft
 
-**Offline UEB braille translator, ADA-dimensioned tactile plaque generator (STL + SVG), and 6-key Perkins chord trainer: zero dependencies, 100% client-side.**
+Tactile signage lets blind and low-vision students find a room without asking. BrailleCraft turns a typed sign into real braille and a 3D-printable plaque, and gives a class a checklist that names who designs, prints, checks and mounts each sign.
 
-Live demo: `https://aariv.xyz/braillecraft/`
+**Live demo: [aariv.xyz/braillecraft](https://aariv.xyz/braillecraft/)**
+
+**Offline UEB braille translator, ADA-dimensioned tactile plaque generator (STL + SVG), and 6-key Perkins chord trainer: zero dependencies, 100% client-side.**
 
 BrailleCraft is a tactile engineering studio that runs entirely in the browser with no build step, no CDNs, no fonts, and no network calls. Type text, get real Unified English Braille (Grade 1 or the implemented core Grade 2 subset), lay it out with ADA/ANSI A117.1 and Marburg Medium dot dimensions on a tactile plaque, export a watertight 3D-printable STL and a millimetre-true SVG blueprint, and practice embossing chords on a simulated Perkins Brailler. The STL is a solid plate with raised dots. Mounting locations are drill guides in the SVG and preview, not pre-cut holes, so drill them after printing. Matching dot dimensions do not certify complete transcription or installed-sign compliance; have a braille reader verify every sign before mounting.
 
@@ -29,7 +31,7 @@ BrailleCraft is a tactile engineering studio that runs entirely in the browser w
 - Interactive cell inspector: hover or tap any cell in the blueprint or 3D relief to see its dots, Unicode codepoint, source text span, applied UEB rule, and mm coordinates
 - Toggleable 2D blueprint / shaded three-quarter relief preview drawn on a canvas with lighting and a drag-to-tilt control; the canvas sizes itself to the plate so long signs stay wide and every dome stays readable
 - One-click downloads: `.stl` for PrusaSlicer / Cura / Bambu Studio, `.svg` for swell paper or laser cutting
-- Five built-in signage presets (library quiet zone, science lab eyewash, accessible restroom, STEM club room, emergency exit stairwell)
+- Six built-in presets: five signage presets (library quiet zone, science lab eyewash, accessible restroom, STEM club room, emergency exit stairwell) and a Grade 2 Showcase, where the line "Knowledge Is Power" falls from 21 cells in Grade 1 to 11 in Grade 2, a saving of 47.6 percent that the chip and the Saved counter both measure live
 - URL-hash shareable state (preset, text, grade, lesson, theme, mute)
 - Light/dark theme, keyboard-first ARIA tab structure, responsive from `390 px` to desktop with zero horizontal overflow
 
@@ -58,7 +60,7 @@ BrailleCraft is a tactile engineering studio that runs entirely in the browser w
 Requires Node.js 22 or later. The explicit test-file list avoids relying on bare-directory test discovery.
 
 ```bash
-npm test              # 637 node --test cases: UEB, geometry, STL, SVG, presets, kit, perkins, hygiene
+npm test              # 647 node --test cases: UEB, geometry, STL, SVG, presets, kit, perkins, hygiene
 npm run browser:check # real Chrome audit at 1440x900, 768x1024 and 390x844,
                       # 94 checks covering interaction, exports, print PDFs, screenshots,
                       # console/page errors, external requests and horizontal overflow
@@ -78,7 +80,7 @@ src/perkins.mjs            Perkins session state machine, lessons, audio clicker
 src/presets.mjs            signage presets + URL hash state codec
 src/kit.mjs                community kit: batch STL, sheet SVG, handoff sheet, study cards
 src/selftest.mjs           in-page invariant checks
-test/                      637 node:test cases
+test/                      647 node:test cases
 scripts/serve.mjs          local static server
 scripts/browser-check.mjs  headless Chrome audit + screenshots
 screenshots/               desktop.png (1440x900), mobile.png (390x844)
@@ -86,7 +88,11 @@ screenshots/               desktop.png (1440x900), mobile.png (390x844)
 
 ## AI disclosure
 
-Built by Aariv Patel with AI coding assistance (Devin SWE-2 and Claude via T3 Code). The implemented core UEB subset, dimension checks, test vectors, and every behavior claim were verified against the real test suite and a real headless-Chrome audit; nothing is asserted without a check that exercises it. This verification is not a complete UEB transcription certification, ADA installation certification, or physical print validation.
+Built by Aariv Patel with AI coding assistance (Devin SWE-2 and Claude via T3 Code, and the Mistral Vibe coding agent via T3 Code for the December 2026 Grade 2 Showcase preset, its tests and the submission notes). The implemented core UEB subset, dimension checks, test vectors, and every behavior claim were verified against the real test suite and a real headless-Chrome audit; nothing is asserted without a check that exercises it. This verification is not a complete UEB transcription certification, ADA installation certification, or physical print validation.
+
+## Devpost submission
+
+The text for the Devpost submission form, with the verified figures behind each answer, is in `DEVPOST_SUBMISSION.md`.
 
 ## License
 

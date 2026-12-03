@@ -529,7 +529,12 @@ $('maxCols').addEventListener('change', () => {
 const chipEls = new Map();
 for (const p of PRESETS) {
   const b = document.createElement('button');
-  b.className = 'chip'; b.textContent = p.title; b.title = p.note; b.setAttribute('aria-pressed', 'false');
+  // The showcase chip carries its saving, measured by the encoder rather than
+  // written into the preset, so the Grade 2 win is legible before it is clicked.
+  const pct = p.showcase ? encode(p.text, { grade: p.grade }).stats.savingPct : null;
+  b.className = 'chip';
+  b.textContent = pct === null ? p.title : `${p.title} (${pct}% fewer cells than Grade 1)`;
+  b.title = p.note; b.setAttribute('aria-pressed', 'false');
   b.addEventListener('click', () => {
     state.preset = p.id; state.text = p.text; state.grade = p.grade;
     $('srcText').value = p.text; markGrade(); markPresets();

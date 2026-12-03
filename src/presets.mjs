@@ -41,6 +41,15 @@ export const PRESETS = [
     grade: 2,
     caption: 'Exit Stairwell B',
     note: 'Egress signage; ADA 703.3 calls for contracted Grade 2 Braille, verified here against the implemented core subset.'
+  },
+  {
+    id: 'grade2-showcase',
+    title: 'Grade 2 Showcase',
+    text: 'Knowledge Is Power',
+    grade: 2,
+    caption: 'Knowledge Is Power',
+    note: 'Contraction showcase in title case, where the whole-word sign for knowledge and the ow and er groupsigns apply. It saves more cells than any other preset. Short all-capital signs save far less: every all-capital word of two or more letters carries a two-cell capitals indicator in both grades, and whole-word alphabetic signs apply only to lowercase and title-case words.',
+    showcase: true
   }
 ];
 

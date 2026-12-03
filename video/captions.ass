@@ -18,7 +18,7 @@ Dialogue: 0,0:00:12.80,0:00:16.21,Cap,,0,0,0,,One static page, zero dependencies
 Dialogue: 0,0:00:16.83,0:00:24.52,Cap,,0,0,0,,The engine implements Grade 1 and a documented core Grade 2 subset of Unified English Braille.
 Dialogue: 0,0:00:24.69,0:00:29.06,Cap,,0,0,0,,Flip to Grade 1 and every word spells out letter by letter.
 Dialogue: 0,0:00:29.23,0:00:39.04,Cap,,0,0,0,,Back to Grade 2 and strong signs merge whole sounds into single cells; the saved counter reports exactly what the contractions bought.
-Dialogue: 0,0:00:39.66,0:00:46.27,Cap,,0,0,0,,Five presets model real school signage, from a library quiet zone to an emergency stairwell.
+Dialogue: 0,0:00:39.66,0:00:46.27,Cap,,0,0,0,,Five presets model real school signage, from a library quiet zone to an emergency stairwell, and a sixth shows how much Grade 2 saves.
 Dialogue: 0,0:00:46.44,0:00:50.65,Cap,,0,0,0,,Each rewires the text, the grade and the plate in one click.
 Dialogue: 0,0:00:50.82,0:00:56.19,Cap,,0,0,0,,Mounting drill guides and margins are laid out with the cells, not sketched after.
 Dialogue: 0,0:00:56.36,0:01:05.37,Cap,,0,0,0,,Every dimension follows A D A and Marburg Medium metrology, and the blueprint draws it at true millimetre scale with callouts.
@@ -35,6 +35,6 @@ Dialogue: 0,0:01:46.38,0:01:51.11,Cap,,0,0,0,,Five keys down together, release, 
 Dialogue: 0,0:01:51.28,0:01:55.81,Cap,,0,0,0,,The next word, the, takes four keys, and the streak climbs to two.
 Dialogue: 0,0:01:56.43,0:01:59.44,Cap,,0,0,0,,Nothing here is asserted without a check.
 Dialogue: 0,0:01:59.61,0:02:09.46,Cap,,0,0,0,,Thirty five invariants rerun live in the page, covering U E B vectors, A D A pitch bands, watertight geometry, chord maps and hash recovery.
-Dialogue: 0,0:02:09.63,0:02:13.24,Cap,,0,0,0,,Six hundred thirty seven tests guard the modules.
+Dialogue: 0,0:02:09.63,0:02:13.24,Cap,,0,0,0,,Six hundred forty seven tests guard the modules.
 Dialogue: 0,0:02:13.41,0:02:15.26,Cap,,0,0,0,,BrailleCraft.
 Dialogue: 0,0:02:15.43,0:02:17.96,Cap,,0,0,0,,One page, one plaque, zero install.

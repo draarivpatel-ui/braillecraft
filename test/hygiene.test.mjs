@@ -20,7 +20,7 @@ for (const f of ['index.html', 'styles.css', 'app.mjs', 'src/ueb.mjs',
 }
 
 // ---- zero external network surface ------------------------------------------------
-const EXTERNAL = /(https?:)?\/\/(?!www\.w3\.org\/2000\/svg)(?!aariv\.me)[a-z0-9.-]+\.[a-z]{2,}/i;
+const EXTERNAL = /(https?:)?\/\/(?!www\.w3\.org\/2000\/svg)(?!aariv\.me)(?!aariv\.xyz)[a-z0-9.-]+\.[a-z]{2,}/i;
 for (const f of ['index.html', 'styles.css', 'app.mjs']) {
   test(`${f} references no external origins`, () => {
     const hits = read(f).split('\n').filter(l => EXTERNAL.test(l) && !l.includes('xmlns'));

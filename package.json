@@ -7,7 +7,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
-    "test": "node --test test/app.test.mjs test/geometry.test.mjs test/hygiene.test.mjs test/kit.test.mjs test/perkins.test.mjs test/presets.test.mjs test/selftest.test.mjs test/ueb.test.mjs",
+    "test": "node --test test/app.test.mjs test/geometry.test.mjs test/hygiene.test.mjs test/kit.test.mjs test/perkins.test.mjs test/presets.test.mjs test/selftest.test.mjs test/social-card.test.mjs test/ueb.test.mjs",
     "browser:check": "node scripts/browser-check.mjs"
   }
 }

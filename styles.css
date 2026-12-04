@@ -141,6 +141,22 @@ main { max-width: 1240px; margin: 0 auto; padding: 22px; }
 }
 .card-head h2 { margin: 0; font-size: 1.02rem; font-weight: 720; letter-spacing: .01em; }
 
+.judge-demo {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px; align-items: center; margin-bottom: 22px;
+}
+.judge-copy h2 { margin: 0 0 20px; max-width: 25ch; font-size: clamp(1.5rem, 2.5vw, 2.1rem); line-height: 1.15; text-wrap: balance; }
+.judge-copy .btn { min-height: 44px; }
+.judge-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.judge-metrics dt { color: var(--ink-2); font-size: .78rem; }
+.judge-metrics dd { margin: 4px 0 0; color: var(--accent-ink); font: 650 1.7rem var(--mono); font-variant-numeric: tabular-nums; }
+.judge-verdict { margin: 14px 0 0; font-size: .9rem; font-weight: 650; line-height: 1.4; }
+.judge-detail { margin: 8px 0 0; color: var(--ink-2); font-size: .78rem; line-height: 1.45; }
+@media (max-width: 720px) {
+  .judge-demo { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .judge-copy h2 { max-width: none; margin-bottom: 14px; }
+}
+
 .studio-grid {
   display: grid; gap: 18px;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -518,7 +534,7 @@ textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
   }
   body { background: #fff; min-height: 0; }
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; transition: none !important; animation: none !important; }
-  .how { display: none !important; }
+  .how, .judge-demo { display: none !important; }
   /* plain print of the open tab: the work, not the controls */
   body:not(.print-handoff):not(.print-cards) .topbar { position: static; backdrop-filter: none; background: none; padding: 0 0 8px; }
   body:not(.print-handoff):not(.print-cards) :is(.tabs, .top-actions, .actions, .copied, .seg, .preset-block,

@@ -113,6 +113,22 @@ function rerun() {
   $('mSaved').textContent = `${res.stats.cellsSaved} (${res.stats.savingPct}%)`;
   $('mPlate').textContent = `${lastLayout.plateW.toFixed(0)}×${lastLayout.plateH.toFixed(0)}`;
   $('mDots').textContent = lastLayout.dots.length;
+  $('judgeGrade1').textContent = res.stats.uncontractedCells;
+  $('judgeGradeLabel').textContent = `Grade ${state.grade} cells`;
+  $('judgeCells').textContent = res.cells.length;
+  $('judgeDots').textContent = lastLayout.dots.length;
+  const unsupported = res.tokens.filter(t => t.rule === 'unsupported').length;
+  const saved = res.stats.cellsSaved;
+  $('judgeVerdict').textContent = unsupported
+    ? `${unsupported} unsupported character${unsupported === 1 ? '' : 's'} became blank cells. Replace them before printing.`
+    : !lastLayout.dots.length
+      ? 'No raised dots yet. Enter supported text to build a tactile plaque.'
+      : saved > 0
+        ? `${saved} fewer cells (${res.stats.savingPct}%) than Grade 1 for this text.`
+        : saved < 0
+          ? `${Math.abs(saved)} more cells than Grade 1 for this text; indicators can add cells.`
+          : 'Same cell count as Grade 1 for this text.';
+  $('judgeGeometry').textContent = `${lastLayout.plateW.toFixed(1)} × ${lastLayout.plateH.toFixed(1)} mm plate, ${lastMesh.triangleCount} mesh triangles.`;
   const seen = new Set(res.tokens.map(t => t.rule));
   $('legend').textContent = [...seen].map(r => RULE_LABELS[r] || r).join(' · ');
   if (state.view3d) drawIso(); else renderBlueprint();
@@ -507,6 +523,18 @@ $('shareLink').addEventListener('click', async () => {
 function flash(msg) { $('copied').textContent = msg; setTimeout(() => { if ($('copied').textContent === msg) $('copied').textContent = ''; }, 2600); }
 
 // ------------------------------- inputs ------------------------------------
+
+$('judgeDemo').addEventListener('click', () => {
+  const preset = presetById('grade2-showcase');
+  state.preset = preset.id;
+  state.grade = preset.grade;
+  $('srcText').value = preset.text;
+  markGrade();
+  markPresets();
+  selectTab('studio');
+  rerun();
+  setView(false);
+});
 
 $('srcText').addEventListener('input', () => {
   state.preset = null;

@@ -8,6 +8,10 @@ Tactile signage lets blind and low-vision students find a room without asking. B
 
 BrailleCraft is a tactile engineering studio that runs entirely in the browser with no build step, no CDNs, no fonts, and no network calls. Type text, get real Unified English Braille (Grade 1 or the implemented core Grade 2 subset), lay it out with ADA/ANSI A117.1 and Marburg Medium dot dimensions on a tactile plaque, export a watertight 3D-printable STL and a millimetre-true SVG blueprint, and practice embossing chords on a simulated Perkins Brailler. The STL is a solid plate with raised dots. Mounting locations are drill guides in the SVG and preview, not pre-cut holes, so drill them after printing. Matching dot dimensions do not certify complete transcription or installed-sign compliance; have a braille reader verify every sign before mounting.
 
+## 30-second judge route
+
+Click **Run 30s Judge Demo** to open Plaque Studio with the existing **Knowledge Is Power** Grade 2 showcase. The live proof card compares its encoder-computed cell count with Grade 1 and reports the actual raised dots, plate dimensions and mesh triangles. It keeps the current cells-per-line setting. Switch grades or edit the text to see the proof update, then download the SVG or STL. Empty and unsupported input is flagged rather than presented as a verified sign. The demo loads only on click; normal startup and shared links keep their existing state.
+
 ## Features
 
 ### UEB engine (`src/ueb.mjs`)

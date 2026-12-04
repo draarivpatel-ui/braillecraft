@@ -42,6 +42,22 @@
 </header>
 
 <main>
+  <section class="judge-demo" aria-labelledby="judge-title">
+    <div class="judge-copy">
+      <h2 id="judge-title">Sight-only signs leave braille readers guessing.</h2>
+      <button class="btn primary" id="judgeDemo" type="button">Run 30s Judge Demo</button>
+    </div>
+    <aside class="card judge-proof" role="status" aria-live="polite" aria-atomic="true" aria-label="Live plaque proof">
+      <dl class="judge-metrics">
+        <div><dt>Grade 1 cells</dt><dd id="judgeGrade1">--</dd></div>
+        <div><dt id="judgeGradeLabel">Grade 2 cells</dt><dd id="judgeCells">--</dd></div>
+        <div><dt>Raised dots</dt><dd id="judgeDots">--</dd></div>
+      </dl>
+      <p class="judge-verdict" id="judgeVerdict">Computing the current plaque.</p>
+      <p class="judge-detail" id="judgeGeometry"></p>
+      <p class="judge-detail">Core Grade 2 subset. Have a braille reader verify every sign before mounting.</p>
+    </aside>
+  </section>
   <!-- ============================ STUDIO ============================ -->
   <section id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
     <div class="studio-grid">
